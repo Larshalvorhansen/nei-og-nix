@@ -26,6 +26,20 @@
     ];
   };
 
+  nix.linux-builder = {
+    enable = true;
+    ephemeral = true; # fresh VM each start, nothing piles up
+    maxJobs = 4;
+    config.virtualisation = {
+      cores = 4;
+      darwin-builder = {
+        diskSize = 40 * 1024; # MB; the SD image needs some room
+        memorySize = 6 * 1024;
+      };
+    };
+  };
+  nix.settings.trusted-users = [ "@admin" ];
+
   environment.systemPackages = with pkgs; [
     # Development
     cargo
