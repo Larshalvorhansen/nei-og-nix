@@ -21,6 +21,9 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowUnsupportedSystem = true;
+    problems.handlers = {
+      ladybird.broken = "warn";
+    };
     permittedInsecurePackages = [
       "electron-39.8.10"
     ];
