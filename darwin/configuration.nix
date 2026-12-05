@@ -98,6 +98,7 @@
     # Desktop apps
     element-desktop
     firefox
+    ladybird
     google-chrome
     kitty
     obsidian
