@@ -11,16 +11,11 @@
     alacritty
     black
     jankyborders
-    cmatrix
     cowsay
     csvlens
     discord
-    eza
-    fd
-    ffmpeg
     fzf
     gh
-    glow
     go
     gopls
     harper
@@ -28,13 +23,9 @@
     jless
     karabiner-elements
     kjv
-    librsvg
     lynx
-    mas
     netlify-cli
-    nixfmt
     prettier
-    python3
     ripgrep
     rust-analyzer
     rustfmt
@@ -43,17 +34,20 @@
     stylua
     tldr
     tinymist
-    tmux
     tree
     typescript-language-server
-    typst
     typstyle
-    visidata
     websocat
     w3m
     wget
     yt-dlp
     zotero
+
+    # LaTeX: live preview in the terminal
+    # (texliveMedium covers most papers; add CTAN packages in the list below)
+    (texliveMedium.withPackages (ps: with ps; [ latexmk ]))
+    tdf # terminal PDF viewer, auto-reloads on change (kitty graphics)
+    texlab # LaTeX LSP
   ];
 
   programs.neovim = {
@@ -139,6 +133,19 @@
 
   # Git Configuration
   programs.git.enable = true;
+
+  # Per-project dev shells: `echo "use flake" > .envrc && direnv allow`
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true; # caches the shell so cd'ing in is instant
+  };
+
+  # latexmk defaults: PDF output, SyncTeX on, don't pop up Preview.app with -pvc
+  home.file.".latexmkrc".text = ''
+    $pdf_mode = 1;
+    $view = 'none';
+    $pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
+  '';
 
   # Bitwarden CLI Configuration
   programs.rbw = {

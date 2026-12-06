@@ -1,2 +1,13 @@
 .DS_Store
 **/.DS_Store
+
+# Build outputs and local state written by scripts/
+result
+result-*
+.claude/state/
+
+# Stirling-PDF runtime data (it writes here when started from darwin/). Never commit.
+darwin/configs/
+darwin/logs/
+darwin/pipeline/
+*.bak.*
