@@ -22,12 +22,12 @@
       key-mapping.preset = "qwerty";
 
       gaps = {
-        inner.horizontal = 2;
-        inner.vertical = 2;
-        outer.left = 2;
-        outer.right = 2;
-        outer.bottom = 2;
-        outer.top = 2;
+        inner.horizontal = 0;
+        inner.vertical = 0;
+        outer.left = 0;
+        outer.right = 0;
+        outer.bottom = 0;
+        outer.top = 0;
       };
 
       mode.main.binding = {
