@@ -15,7 +15,6 @@
   home.packages = with pkgs; [
     # GUI apps (land in ~/Applications/Home Manager Apps)
     discord
-    karabiner-elements
     skimpdf
     zotero
 

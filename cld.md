@@ -65,5 +65,4 @@ Update inputs: `nix flake update`, then check.sh. Roll back: `sudo darwin-rebuil
   don't start Stirling from inside this repo.
 - Flake inputs date from Aug 2026; run `nix flake update` once the restructure has built.
 - `ibm-plex` pulls about 300 MB of CJK fonts; could be trimmed with an override.
-- `dotfiles/nvim/init.lua` sets `tabstop = 22` (probably meant 2).
 - Duplicate manual installs exist next to the Nix ones: /Applications/Signal.app, Zotero.app.
