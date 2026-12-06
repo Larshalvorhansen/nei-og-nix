@@ -1,62 +1,33 @@
 #!/bin/bash
-
+# First-time setup on a fresh Mac. Safe to re-run.
 set -euo pipefail
 
-# Install Nix if missing
+REPO="$HOME/nix-mac-setup"
+
+# 1. Determinate Nix (flakes enabled out of the box)
 if ! command -v nix >/dev/null 2>&1; then
-  curl -L https://nixos.org/nix/install | sh -s -- --daemon
+  curl -fsSL https://install.determinate.systems/nix | sh -s -- install --determinate
+  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
 
-# Source Nix profile
-if [ -f "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh" ]; then
-  . "/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
-fi
-
-# Enable flakes and nix-command
-mkdir -p ~/.config/nix
-echo "experimental-features = nix-command flakes" >~/.config/nix/nix.conf
-
-# Backup /etc/bashrc if needed
-if [ -f /etc/bashrc ] && [ ! -f /etc/bashrc.before-nix-darwin ]; then
-  sudo mv /etc/bashrc /etc/bashrc.before-nix-darwin
-fi
-
-# Install Homebrew if missing (still useful for other things)
-if ! command -v brew >/dev/null 2>&1; then
+# 2. Homebrew (used for casks and Mac App Store apps)
+if ! [ -x /opt/homebrew/bin/brew ]; then
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-# Clone repo using temporary git via nix if needed
-if ! command -v git >/dev/null 2>&1; then
-  nix-shell -p git --run "git clone https://github.com/Larshalvorhansen/nix-mac-setup.git \"$HOME/nix-mac-setup\""
-else
-  if [ ! -d "$HOME/nix-mac-setup" ]; then
-    git clone https://github.com/Larshalvorhansen/nix-mac-setup.git "$HOME/nix-mac-setup"
-  fi
+# 3. This repo
+if [ ! -d "$REPO" ]; then
+  nix shell nixpkgs#git -c git clone https://github.com/larshalvorhansen/nix-mac-setup.git "$REPO"
 fi
 
-# Run nix-darwin switch
-nix --extra-experimental-features "nix-command flakes" \
-  run github:lnl7/nix-darwin -- switch \
-  --flake "$HOME/nix-mac-setup#lhh-macbook" \
-  --show-trace -vvvv
+# 4. nix-darwin doesn't overwrite /etc files it didn't create
+for f in /etc/bashrc /etc/zshrc; do
+  if [ -f "$f" ] && [ ! -L "$f" ] && [ ! -f "$f.before-nix-darwin" ]; then
+    sudo mv "$f" "$f.before-nix-darwin"
+  fi
+done
 
-# Set global git identity
-git config --global user.name "larshalvorhansen"
-git config --global user.email "larshalvorhansen1@gmail.com"
+# 5. First switch (afterwards just run `rebuild`)
+sudo nix run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake "$REPO#lhh"
 
-# Configure dock
-defaults write com.apple.dock persistent-apps -array
-defaults write com.apple.dock show-recents -bool false
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock autohide-delay -float 0
-defaults write com.apple.dock autohide-time-modifier -float 0
-defaults write com.apple.dock tilesize -int 18
-defaults write com.apple.dock orientation -string "right"
-killall Dock
-
-osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Users/lhh/nix-mac-setup/wallpaper.png"'
-
-sudo scutil --set HostName lhh
-
-echo "Setup complete"
+echo "Done. Open a new terminal."

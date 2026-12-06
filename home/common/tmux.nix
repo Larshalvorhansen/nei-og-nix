@@ -1,11 +1,12 @@
-{ config, pkgs, ... }:
-
 {
   programs.tmux = {
     enable = true;
+    mouse = true;
+    escapeTime = 10; # don't make Esc in Neovim wait half a second
+    terminal = "screen-256color";
 
     extraConfig = ''
-      set -g mouse on
+      set -ag terminal-overrides ",xterm-kitty:RGB"
       set -g allow-passthrough on # lets tdf/kitty images show inside tmux
       set -g status-position top
       set -g status-bg colour52
