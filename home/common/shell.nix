@@ -31,11 +31,11 @@ in
 
     # Ctrl+L and `clear` move the prompt to the top but keep everything in the
     # scrollback, so nothing is lost. In kitty this uses kitty's "scroll into
-    # scrollback, then clear" escape; inside tmux the normal clear is enough
-    # because tmux's scroll-on-clear keeps the history.
+    # scrollback, then clear" escape; inside tmux and Zellij the normal clear
+    # is enough because both push the cleared screen into the history.
     initContent = ''
       _clear_keep_scrollback() {
-        if [[ -z $TMUX && $TERM == xterm-kitty ]]; then
+        if [[ -z $TMUX && -z $ZELLIJ && $TERM == xterm-kitty ]]; then
           builtin print -rn -- $'\r\e[0J\e[H\e[22J' >"$TTY"
           builtin zle .reset-prompt
           builtin zle -R
@@ -47,7 +47,7 @@ in
       bindkey '^L' _clear_keep_scrollback
 
       clear() {
-        if [[ -z $TMUX && $TERM == xterm-kitty ]]; then
+        if [[ -z $TMUX && -z $ZELLIJ && $TERM == xterm-kitty ]]; then
           builtin print -rn -- $'\e[H\e[22J'
         else
           builtin print -rn -- $'\e[H\e[2J'

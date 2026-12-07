@@ -81,6 +81,8 @@ in
     color13 #c58fb8
     color14 #d4f1fa
     selection_foreground #000000
+    # Slot 232 = the background, so Zellij's bar blends in (home/common/zellij.nix)
+    color232 #000000
     active_tab_foreground   #f7f7f7
     active_tab_background   #3a3332
     inactive_tab_foreground #7f7c7b
@@ -101,6 +103,7 @@ in
     color13 #8a4f7d
     color14 #157480
     color15 #3a3332
+    color232 #f7f7f7
     active_tab_foreground   #090200
     active_tab_background   #d6d4d3
     inactive_tab_foreground #7f7c7b

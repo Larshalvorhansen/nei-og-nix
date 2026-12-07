@@ -1,4 +1,4 @@
-# The portable dev setup: shell, editor, git, tmux and command-line tools.
+# The portable dev setup: shell, editor, git, tmux/zellij and command-line tools.
 # Nothing in here is Mac-specific, so any future machine (NAS, Lenovo) can
 # import it as-is.
 { pkgs, ... }:
@@ -8,6 +8,7 @@
     ./neovim.nix
     ./shell.nix
     ./tmux.nix
+    ./zellij.nix
   ];
 
   home.packages = with pkgs; [
