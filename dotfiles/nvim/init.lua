@@ -45,4 +45,4 @@ vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next Typo/Error" }
 vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev Typo/Error" })
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show Error Detail" })
 
-require("lazy").setup("plugins")
+require("lazy").setup("plugins", { lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json" })
