@@ -67,6 +67,19 @@ return {
       })
       vim.lsp.enable("tinymist")
 
+      -- texlab (LaTeX): completion for commands, \ref and \cite labels,
+      -- go-to-definition, and chktex warnings when a file is opened or saved.
+      -- Building and the PDF viewer are VimTeX's job (plugins/vimtex.lua).
+      vim.lsp.config("texlab", {
+        settings = {
+          texlab = {
+            chktex = { onOpenAndSave = true, onEdit = false },
+            diagnosticsDelay = 300,
+          },
+        },
+      })
+      vim.lsp.enable("texlab")
+
       -- Harper (The Spellchecker)
       vim.lsp.config("harper_ls", {
         settings = {

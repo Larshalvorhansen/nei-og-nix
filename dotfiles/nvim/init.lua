@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 
 -- Set basic options
 vim.opt.termguicolors = true
-vim.opt.background = "dark"
+-- 'background' is not set here: Neovim detects light/dark from kitty
 vim.opt.clipboard = "unnamedplus"
 vim.opt.number = true
 vim.opt.relativenumber = true

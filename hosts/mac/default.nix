@@ -25,7 +25,7 @@
   nixpkgs.config = {
     allowUnfree = true;
     allowUnsupportedSystem = true;
-    permittedInsecurePackages = [ "electron-39.8.10" ];
+    permittedInsecurePackages = [ "electron-39.8.10" "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
   };
 
   # System zsh sets up PATH for Nix in /etc/zshrc. Completion init is left to

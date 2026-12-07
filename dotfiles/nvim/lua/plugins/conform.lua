@@ -25,7 +25,9 @@ return {
         json = { "prettier" },
         yaml = { "prettier" },
         markdown = { "prettier" },
-        typst = { "typstfmt" },
+        typst = { "typstyle" },
+        tex = { "tex-fmt" },
+        bib = { "tex-fmt" },
       },
 
       -- Optional: extra formatter settings

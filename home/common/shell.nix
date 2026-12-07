@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  repo = "${config.home.homeDirectory}/nix-mac-setup";
+  repo = "${config.home.homeDirectory}/nei-og-nix";
 in
 {
   programs.zsh = {
@@ -28,11 +28,79 @@ in
       tree = "eza --tree --icons";
       conf = "nvim ${repo}";
     };
+
+    # Ctrl+L and `clear` move the prompt to the top but keep everything in the
+    # scrollback, so nothing is lost. In kitty this uses kitty's "scroll into
+    # scrollback, then clear" escape; inside tmux the normal clear is enough
+    # because tmux's scroll-on-clear keeps the history.
+    initContent = ''
+      _clear_keep_scrollback() {
+        if [[ -z $TMUX && $TERM == xterm-kitty ]]; then
+          builtin print -rn -- $'\r\e[0J\e[H\e[22J' >"$TTY"
+          builtin zle .reset-prompt
+          builtin zle -R
+        else
+          builtin zle .clear-screen
+        fi
+      }
+      zle -N _clear_keep_scrollback
+      bindkey '^L' _clear_keep_scrollback
+
+      clear() {
+        if [[ -z $TMUX && $TERM == xterm-kitty ]]; then
+          builtin print -rn -- $'\e[H\e[22J'
+        else
+          builtin print -rn -- $'\e[H\e[2J'
+        fi
+      }
+
+      # Typewriter mode: keep the prompt in the upper half of the window.
+      # Prints blank lines and moves back up, so the screen only scrolls when
+      # the prompt would otherwise sit in the bottom half. Change LINES / 2 to
+      # LINES / 3 to let it sit lower, or LINES * 2 / 3 to keep it higher.
+      _prompt_stay_high() {
+        local n=$(( LINES / 2 ))
+        (( n > 0 )) || return
+        repeat $n builtin print
+        builtin print -n -- $'\e['"''${n}A"
+      }
+      autoload -Uz add-zsh-hook
+      add-zsh-hook precmd _prompt_stay_high
+    '';
   };
 
+  # One-line prompt: folder, git, nix shell, how long the last command took.
+  # Colours are ANSI names, so they follow the kitty theme (light and dark).
   programs.starship = {
     enable = true;
-    settings.add_newline = false;
+    settings = {
+      add_newline = false;
+      format = "$directory$git_branch$git_state$git_status$nix_shell$cmd_duration$character";
+      directory = {
+        style = "bold blue";
+        truncation_length = 3;
+        truncate_to_repo = true;
+      };
+      git_branch = {
+        format = "[$symbol$branch]($style) ";
+        symbol = " ";
+        style = "purple";
+      };
+      git_status.style = "red";
+      nix_shell = {
+        format = "[$symbol]($style) ";
+        symbol = "❄️";
+      };
+      cmd_duration = {
+        min_time = 2000;
+        format = "[$duration]($style) ";
+        style = "yellow";
+      };
+      character = {
+        success_symbol = "[❯](green)";
+        error_symbol = "[❯](red)";
+      };
+    };
   };
 
   programs.zoxide.enable = true; # `z <part of dir name>`

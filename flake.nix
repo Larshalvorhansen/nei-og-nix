@@ -54,7 +54,7 @@
         ];
       };
 
-      # `nix develop ~/nix-mac-setup`: Lean 4 toolchain (lean, lake, language server)
+      # `nix develop ~/nei-og-nix`: Lean 4 toolchain (lean, lake, language server)
       devShells.${macSystem}.default = macPkgs.mkShell {
         packages = [ macPkgs.lean4 ];
       };

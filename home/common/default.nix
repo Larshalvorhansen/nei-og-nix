@@ -40,7 +40,8 @@
     pyright
     shfmt
     stylua
-    texlab
+    tex-fmt # LaTeX formatter
+    texlab # LaTeX language server
     tinymist
     tree-sitter
     typescript-language-server

@@ -2,7 +2,7 @@
 # First-time setup on a fresh Mac. Safe to re-run.
 set -euo pipefail
 
-REPO="$HOME/nix-mac-setup"
+REPO="$HOME/nei-og-nix"
 
 # 1. Determinate Nix (flakes enabled out of the box)
 if ! command -v nix >/dev/null 2>&1; then
@@ -17,7 +17,7 @@ fi
 
 # 3. This repo
 if [ ! -d "$REPO" ]; then
-  nix shell nixpkgs#git -c git clone https://github.com/larshalvorhansen/nix-mac-setup.git "$REPO"
+  nix shell nixpkgs#git -c git clone https://github.com/larshalvorhansen/nei-og-nix.git "$REPO"
 fi
 
 # 4. nix-darwin doesn't overwrite /etc files it didn't create

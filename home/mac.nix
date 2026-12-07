@@ -1,6 +1,6 @@
 # Home Manager entry point for the MacBook: the shared dev setup from
 # ./common plus this machine's own apps and settings.
-{ pkgs, user, ... }:
+{ config, pkgs, user, ... }:
 {
   imports = [
     ./common
@@ -19,7 +19,7 @@
     zotero
 
     # Writing and publishing
-    (texliveMedium.withPackages (ps: with ps; [ latexmk ])) # add CTAN packages here
+    (texliveMedium.withPackages (ps: with ps; [ latexmk chktex ])) # add CTAN packages here
     tdf # terminal PDF viewer, auto-reloads (kitty graphics)
     typst-live
     mermaid-cli
@@ -47,6 +47,26 @@
     cowsay
   ];
 
+  # LaTeX in the terminal: VimTeX compiles (latexmk, continuous) and drives
+  # Skim; texlab gives completion and chktex warnings; Harper checks
+  # spelling and grammar; tex-fmt formats on save. See dotfiles/nvim.
+
+  # tex-fmt: indent only, never re-wrap paragraphs (a project's own
+  # tex-fmt.toml takes precedence over this one).
+  home.file."Library/Application Support/tex-fmt/tex-fmt.toml".text = ''
+    wrap = false
+    tabsize = 2
+  '';
+
+  # Skim: reload the PDF when it changes, and Cmd+Shift+click in the PDF
+  # jumps to that line in Neovim (inverse search via VimTeX).
+  targets.darwin.defaults."net.sourceforge.skim-app.skim" = {
+    SKAutoReloadFileUpdate = true;
+    SKTeXEditorPreset = "";
+    SKTeXEditorCommand = "${config.home.profileDirectory}/bin/nvim";
+    SKTeXEditorArguments = ''--headless -c "VimtexInverseSearch %line '%file'"'';
+  };
+
   # latexmk: PDF output, SyncTeX on, don't pop up Preview.app with -pvc
   home.file.".latexmkrc".text = ''
     $pdf_mode = 1;
@@ -64,7 +84,7 @@
 
   programs.zsh.shellAliases = {
     rebuild = "nh darwin switch -H lhh"; # build, show diff, switch
-    nixcheck = "~/nix-mac-setup/scripts/check.sh";
+    nixcheck = "~/nei-og-nix/scripts/check.sh";
     todo = "cd ~/Documents/dailyTodo && nvim todo.md";
     won = "networksetup -setairportpower en0 on";
     woff = "networksetup -setairportpower en0 off";

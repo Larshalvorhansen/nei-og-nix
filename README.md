@@ -1,4 +1,4 @@
-# nix-mac-setup
+# nei-og-nix
 
 ![logo](assets/logo.png)
 
@@ -48,7 +48,7 @@ New files must be `git add`-ed before building; flakes ignore untracked files.
 ./bootstrap.command
 ```
 
-This installs Determinate Nix, clones this repo to `~/nix-mac-setup` and does the
+This installs Determinate Nix, clones this repo to `~/nei-og-nix` and does the
 first switch. Homebrew must be installed for `homebrew.nix`; Mac App Store apps
 need you to be signed in to the App Store.
 

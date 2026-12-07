@@ -1,4 +1,4 @@
-# nix-mac-setup: maintainer notes
+# nei-og-nix: maintainer notes
 
 nix-darwin + Home Manager flake for one Mac (`macbookpro-home`, aarch64-darwin,
 user `lhh`, config `lhh`). Nix is **Determinate Nix**: `nix.enable = false`, so
