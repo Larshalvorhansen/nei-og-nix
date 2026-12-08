@@ -7,6 +7,7 @@
     ./git.nix
     ./neovim.nix
     ./shell.nix
+    ./ssh.nix
     ./tmux.nix
     ./zellij.nix
   ];
@@ -15,6 +16,9 @@
     # Nix
     nh # `nh darwin switch`, `nh os switch`, `nh clean`; shows a diff first
     nixfmt
+
+    # Secrets hygiene: gitleaks scans staged changes in scripts/check.sh
+    gitleaks
 
     # Languages and toolchains
     cargo

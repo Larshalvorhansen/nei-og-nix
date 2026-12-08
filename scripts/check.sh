@@ -26,6 +26,20 @@ HOST="${1:-lhh}"
     printf '%s\n' "$untracked" | sed 's/^/    /'
   fi
 
+  # The repo is public: stop before building if a staged change looks like a secret.
+  echo
+  echo "== secrets scan (staged changes)"
+  if command -v gitleaks >/dev/null; then
+    if ! gitleaks git --pre-commit --staged --redact --no-banner . 2>&1; then
+      echo
+      echo "STOP: gitleaks found what looks like a secret in the staged changes. Unstage it"
+      echo "(git restore --staged <file>) and keep it out of the repo, or encrypt it with sops."
+      exit 1
+    fi
+  else
+    echo "(gitleaks not installed yet; it arrives with the next rebuild)"
+  fi
+
   echo
   echo "== build .#darwinConfigurations.$HOST.system"
   start=$(date +%s)

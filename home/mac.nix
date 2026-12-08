@@ -6,6 +6,7 @@
     ./common
     ./darwin/aerospace.nix
     ./darwin/kitty.nix
+    ./darwin/ssh.nix
   ];
 
   home.username = user;
@@ -49,7 +50,9 @@
 
   # LaTeX in the terminal: VimTeX compiles (latexmk, continuous) and drives
   # Skim; texlab gives completion and chktex warnings; Harper checks
-  # spelling and grammar; tex-fmt formats on save. See dotfiles/nvim.
+  # spelling and grammar in English files, Neovim's spellchecker handles
+  # Norwegian ones (language per file, see end of dotfiles/nvim/init.lua);
+  # tex-fmt formats on save. See dotfiles/nvim.
 
   # tex-fmt: indent only, never re-wrap paragraphs (a project's own
   # tex-fmt.toml takes precedence over this one).

@@ -11,3 +11,10 @@ darwin/configs/
 darwin/logs/
 darwin/pipeline/
 *.bak.*
+
+# Private keys never belong here (public .pub keys are fine; see keys.nix)
+id_*
+!id_*.pub
+*.pem
+*.key
+*.agekey

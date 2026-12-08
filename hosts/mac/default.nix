@@ -7,6 +7,7 @@
     ./homebrew.nix
     ./macos.nix
     ./maintenance.nix
+    ./ssh.nix
   ];
 
   system.stateVersion = 6;
