@@ -51,6 +51,26 @@ flake.nix                    inputs (darwin + home-manager follow nixpkgs), user
 
 Update inputs: `nix flake update`, then check.sh. Roll back: `sudo darwin-rebuild --rollback`.
 
+## SSH and secrets (2026-12-08)
+
+The repo is public, so the rule is: **public keys in the repo, private keys never** (not
+even encrypted, and never in /nix/store, which is world-readable).
+
+- One key per machine, made on that machine: the Mac's is `~/.ssh/id_ed25519` (passphrase
+  kept in the login Keychain via `UseKeychain`); NixOS hosts use their own
+  `/etc/ssh/ssh_host_ed25519_key`. Lose or retire a machine → drop its line in keys.nix.
+- `keys.nix`: public keys by machine. Feeds git's allowed_signers; the NAS will use it for
+  `users.users.lhh.openssh.authorizedKeys.keys` (with password and root login off).
+- `home/common/ssh.nix`: client config (github.com, nasaret, `IdentitiesOnly`,
+  `AddKeysToAgent`). `home/darwin/ssh.nix`: Keychain. `hosts/mac/ssh.nix`: pinned host
+  keys in /etc/ssh/ssh_known_hosts (github.com now; nasaret when it joins).
+- Commits and tags are SSH-signed (`home/common/git.nix`); the key must also be added on
+  GitHub as a *signing* key, separate from the authentication key.
+- check.sh runs `gitleaks` on staged changes and stops before building if it finds one.
+- Real secrets (tunnel tokens, service passwords) go through sops-nix when the NAS joins:
+  encrypted YAML in the repo, recipients in `.sops.yaml` = an age key for editing on the
+  Mac + each host's SSH host key via `ssh-to-age`; decrypted to /run/secrets at activation.
+
 ## Plans
 
 - Multi-host later: NAS (NixOS; holds family photos, so change it carefully;
@@ -61,8 +81,9 @@ Update inputs: `nix flake update`, then check.sh. Roll back: `sudo darwin-rebuil
 ## Known issues / follow-ups
 
 - Stirling-PDF state (JWT key, DB backup) was committed Sep–Dec 2026. It's
-  untracked now but still in git history. Rotate: change the admin password, and
-  don't start Stirling from inside this repo.
+  untracked now but still in git history (incl. darwin/configs/backup/keys/jwt-key-*.key,
+  public on GitHub). Rotate both: change the admin password, delete Stirling's JWT key so
+  it makes a new one, and don't start Stirling from inside this repo.
 - Flake inputs date from Aug 2026; run `nix flake update` once the restructure has built.
 - `ibm-plex` pulls about 300 MB of CJK fonts; could be trimmed with an override.
 - Duplicate manual installs exist next to the Nix ones: /Applications/Signal.app, Zotero.app.

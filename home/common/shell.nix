@@ -9,6 +9,10 @@ in
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
+    # Lines starting with # are comments at the prompt too, so pasted
+    # snippets with comments run instead of failing on the comment line.
+    setOptions = [ "INTERACTIVE_COMMENTS" ];
+
     history = {
       size = 50000;
       save = 50000;

@@ -8,8 +8,14 @@
     settings = {
       "github.com".User = "git";
 
-      # NAS, by Tailscale MagicDNS name
+      # NAS (NixOS), by Tailscale MagicDNS name, so it works away from home too
       nasaret.User = "lhh";
+
+      # Infoscreen Raspberry Pi (Raspberry Pi OS), home network only
+      rpi = {
+        HostName = "rpi.local";
+        User = "lhh";
+      };
 
       # Defaults; Home Manager always writes this block last
       "*" = {

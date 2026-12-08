@@ -10,5 +10,5 @@
 # users.users.lhh.openssh.authorizedKeys.keys there.
 {
   # Paste the output of `cat ~/.ssh/id_ed25519.pub` here:
-  # lhh-mac = "ssh-ed25519 AAAA... lhh@mac";
+  lhh-mac = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFHASy3evOX4iiuclKjkcg+7ywkS58YWGT5mz+S4Y50L lhh@mac";
 }
