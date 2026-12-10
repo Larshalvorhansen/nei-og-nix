@@ -17,7 +17,7 @@ return {
         go = { "gofmt" },
         rust = { "rustfmt" },
         sh = { "shfmt" },
-        nix = { "alejandra", "nixfmt" }, -- try alejandra, then nixfmt-classic
+        nix = { "nixfmt" },
         javascript = { "prettier" },
         typescript = { "prettier" },
         html = { "prettier" },
@@ -32,12 +32,6 @@ return {
 
       -- Optional: extra formatter settings
       formatters = {
-        alejandra = {
-          condition = function(ctx) return vim.fn.executable("alejandra") == 1 end,
-        },
-        nixfmt_classic = {
-          condition = function(ctx) return vim.fn.executable("nixfmt-classic") == 1 end,
-        },
         prettier = {
           condition = function(ctx) return vim.fn.executable("prettier") == 1 end,
         },

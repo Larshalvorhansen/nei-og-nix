@@ -19,11 +19,14 @@ vim.opt.linebreak = true
 -- Fonts
 vim.opt.guifont = "JetBrainsMono:h16"
 
--- Colors
-vim.opt.termguicolors = true
-highlight = { enable = true }
-
 vim.opt.backupcopy = "yes"
+
+-- No remote plugins use the language providers, so turn them off
+-- (skips the startup probing and the :checkhealth warnings)
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
 
 -- Bootstrap lazy.nvim if not installed
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -45,7 +48,10 @@ vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next Typo/Error" }
 vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev Typo/Error" })
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show Error Detail" })
 
-require("lazy").setup("plugins", { lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json" })
+require("lazy").setup("plugins", {
+  lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
+  rocks = { enabled = false }, -- no plugin needs luarocks
+})
 
 -- === Document language (Typst and LaTeX) ===
 -- Each .typ/.tex file is checked in one language, taken from (first match wins):

@@ -20,7 +20,7 @@
     zotero
 
     # Writing and publishing
-    (texliveMedium.withPackages (ps: with ps; [ latexmk chktex ])) # add CTAN packages here
+    (texliveMedium.withPackages (ps: with ps; [ latexmk chktex biber biblatex ])) # add CTAN packages here
     tdf # terminal PDF viewer, auto-reloads (kitty graphics)
     typst-live
     mermaid-cli

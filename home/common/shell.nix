@@ -27,9 +27,9 @@ in
       t = "tmux";
       ta = "tmux attach";
       ts = "tmux choose-tree -s";
-      ls = "eza --icons";
-      ll = "eza -alh --icons";
-      tree = "eza --tree --icons";
+      ls = "eza --icons=auto";
+      ll = "eza -alh --icons=auto";
+      tree = "eza --tree --icons=auto";
       conf = "nvim ${repo}";
     };
 
