@@ -11,6 +11,7 @@ return {
       "python",
       "json",
       "html",
+      "xml", -- feed.nvim
       "css",
       "javascript",
     },

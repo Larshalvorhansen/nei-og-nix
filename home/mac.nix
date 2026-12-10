@@ -33,10 +33,9 @@
     sox
     yt-dlp
 
-    # Reading, chat and feeds
+    # Reading and chat (feeds: feed.nvim, see dotfiles/nvim)
     iamb
     kjv
-    newsboat
     todoist
     when
     wiki-tui
