@@ -45,6 +45,9 @@ in
 
       # Allow Neovim to change font for .typ files
       allow_remote_control = "socket-only";
+
+      # Automatically open zellij on start
+      shell = "${pkgs.zellij}/bin/zellij attach --create main";
     };
 
     extraConfig = ''
