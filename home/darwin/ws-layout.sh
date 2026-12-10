@@ -129,9 +129,9 @@ slot 2 new kitty "${open_kitty[@]}"
 term2=$slot_id
 slot 2 reuse Claude /usr/bin/open -a Claude
 claude=$slot_id
-# Signal and Spotify come from Nix; name the copies so a stray download in
-# /Applications isn't picked instead
-slot 4 reuse Signal /usr/bin/open "/Applications/Nix Apps/Signal.app"
+# Name the app bundles so the right copy opens. Signal is the self-updating
+# download in /Applications (it upgrades its database past what nixpkgs ships)
+slot 4 reuse Signal /usr/bin/open /Applications/Signal.app
 signal=$slot_id
 slot 4 reuse Slack /usr/bin/open -a Slack
 slack=$slot_id

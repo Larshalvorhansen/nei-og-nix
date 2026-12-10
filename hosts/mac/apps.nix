@@ -9,7 +9,8 @@
 
     # Communication
     element-desktop
-    signal-desktop
+    # Signal: not from Nix. Use the self-updating download in /Applications;
+    # nixpkgs lags behind and an older Signal can't open a newer database.
     teams
 
     # Notes and productivity
