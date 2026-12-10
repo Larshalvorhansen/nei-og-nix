@@ -1,6 +1,25 @@
 # AeroSpace tiling window manager. Home Manager writes ~/.aerospace.toml and
 # runs AeroSpace as a launchd agent. After editing: alt-shift-; then esc reloads.
+{ config, pkgs, ... }:
+let
+  # Opens/gathers the windows for workspaces 1, 2 and 4 and lays them out.
+  # The layout itself is described at the top of ws-layout.sh.
+  wsLayout = pkgs.writeShellApplication {
+    name = "ws-layout";
+    runtimeInputs = [
+      config.programs.aerospace.package
+      pkgs.coreutils
+      pkgs.gawk
+    ];
+    text = ''
+      kitty_app="${config.programs.kitty.package}/Applications/kitty.app"
+    ''
+    + builtins.readFile ./ws-layout.sh;
+  };
+in
 {
+  home.packages = [ wsLayout ];
+
   programs.aerospace = {
     enable = true;
     launchd.enable = true;
@@ -87,6 +106,11 @@
         ];
         backspace = [
           "close-all-windows-but-current"
+          "mode main"
+        ];
+        # Open everything and lay out workspaces 1, 2 and 4 (ws-layout.sh)
+        l = [
+          "exec-and-forget ${wsLayout}/bin/ws-layout"
           "mode main"
         ];
       };
