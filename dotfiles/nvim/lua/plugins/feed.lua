@@ -57,6 +57,9 @@ end
 return {
   "neo451/feed.nvim",
   cmd = "Feed",
+  -- feed.nvim uses snacks.nvim for its picker/UI; without it every
+  -- action warns "Snacks is not available"
+  dependencies = { { "folke/snacks.nvim", opts = {} } },
   keys = {
     { "<leader>n", "<cmd>Feed<cr>", desc = "News (feed.nvim)" },
   },

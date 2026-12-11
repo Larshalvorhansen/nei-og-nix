@@ -10,6 +10,16 @@ return {
         ["cmp.entry.get_documentation"] = true,
       },
     },
+    -- Notifications and messages: small, unboxed, bottom-left (noice "mini" view)
+    notify = { view = "mini" },
+    messages = { view = "mini", view_warn = "mini", view_error = "mini" },
+    views = {
+      mini = {
+        position = { row = -2, col = 0 }, -- just above the statusline, left edge
+        align = "message-left",
+        timeout = 3000,
+      },
+    },
     -- This section specifically handles the "view" of the cmdline
     presets = {
       bottom_search = false, -- use a classic bottom search bar
@@ -22,7 +32,5 @@ return {
   dependencies = {
     -- if you or a plugin requires
     "MunifTanjim/nui.nvim",
-    -- Optional: for nice notifications
-    "rcarriga/nvim-notify",
   },
 }
