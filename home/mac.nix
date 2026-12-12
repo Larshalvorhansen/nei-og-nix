@@ -6,6 +6,7 @@
     ./common
     ./darwin/aerospace.nix
     ./darwin/kitty.nix
+    ./darwin/kvikk.nix
     ./darwin/ssh.nix
   ];
 
@@ -47,8 +48,9 @@
     cowsay
   ];
 
-  # LaTeX in the terminal: VimTeX compiles (latexmk, continuous) and drives
-  # Skim; texlab gives completion and chktex warnings; Harper checks
+  # LaTeX in the terminal: VimTeX compiles (latexmk, continuous) and shows
+  # the PDF in Kvikk (./darwin/kvikk.nix; Skim stays installed as a
+  # fallback); texlab gives completion and chktex warnings; Harper checks
   # spelling and grammar in English files, Neovim's spellchecker handles
   # Norwegian ones (language per file, see end of dotfiles/nvim/init.lua);
   # tex-fmt formats on save. See dotfiles/nvim.
@@ -74,6 +76,7 @@
     $pdf_mode = 1;
     $view = 'none';
     $pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
+    $sleep_time = 1; # -pvc checks for changes every second (default 2)
   '';
 
   programs.rbw = {
