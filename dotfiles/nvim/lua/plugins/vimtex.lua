@@ -6,7 +6,7 @@
 --   \lc  clean auxiliary files
 -- Live preview: .tex buffers are saved when you leave insert mode, latexmk
 -- rebuilds, Kvikk reloads and jumps to the cursor line.
--- In Kvikk, Cmd+click jumps back to the line in Neovim.
+-- In Kvikk, Cmd+Shift+click jumps back to the line in Neovim.
 -- To go back to Skim: vimtex_view_method = "skim" and remove the autocmds.
 -- texlab (plugins/lsp.lua) handles completion and chktex diagnostics.
 return {

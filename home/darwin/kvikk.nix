@@ -2,7 +2,7 @@
 # The app itself is installed by hand in /Applications; this only puts a
 # `kvikk` command on PATH. VimTeX calls it for forward search
 # (dotfiles/nvim/lua/plugins/vimtex.lua), and it hands the request to the
-# running Kvikk window. Cmd+click in Kvikk jumps back to the line in Neovim.
+# running Kvikk window. Cmd+Shift+click in Kvikk jumps back to the line in Neovim.
 { pkgs, ... }:
 {
   home.packages = [
