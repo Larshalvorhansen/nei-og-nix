@@ -1,6 +1,11 @@
 # Home Manager entry point for the MacBook: the shared dev setup from
 # ./common plus this machine's own apps and settings.
-{ config, pkgs, user, ... }:
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
 {
   imports = [
     ./common
@@ -21,7 +26,16 @@
     zotero
 
     # Writing and publishing
-    (texliveMedium.withPackages (ps: with ps; [ latexmk chktex biber biblatex ])) # add CTAN packages here
+    (texliveMedium.withPackages (
+      ps: with ps; [
+        latexmk
+        chktex
+        biber
+        biblatex
+        titlesec
+        biblatex-ieee
+      ]
+    )) # add CTAN packages here
     tdf # terminal PDF viewer, auto-reloads (kitty graphics)
     typst-live
     mermaid-cli
